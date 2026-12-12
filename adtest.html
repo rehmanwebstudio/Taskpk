@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ad test</title>
+</head>
+<body style="font:16px system-ui;padding:16px">
+<h3>Ad test</h3>
+<p id="a">Social Bar: testing...</p>
+<p id="b">Native Banner: testing...</p>
+<p id="c">Smartlink domain: testing...</p>
+<div id="container-ac3fe374ad375492a3fa10af7fea8da3"></div>
+<script>
+function t(id,src,name){
+  var s=document.createElement('script');
+  s.async=true;s.setAttribute('data-cfasync','false');s.src=src;
+  s.onload=function(){document.getElementById(id).textContent=name+': loaded OK'};
+  s.onerror=function(){document.getElementById(id).textContent=name+': BLOCKED or failed'};
+  document.body.appendChild(s);
+}
+t('a','https://bicea.org/14/a007d43494e7ba928b9d771f018d45d5','Social Bar');
+t('b','https://bicea.org/21/ac3fe374ad375492a3fa10af7fea8da3','Native Banner');
+fetch('https://arwf.org/4/d7a99dbe17b8630563f20beaa2db5d2c',{mode:'no-cors'})
+  .then(function(){document.getElementById('c').textContent='Smartlink domain: reachable'})
+  .catch(function(){document.getElementById('c').textContent='Smartlink domain: BLOCKED or unreachable'});
+</script>
+</body>
+</html>
